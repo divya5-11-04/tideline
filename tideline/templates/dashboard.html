@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="row between">
+  <h1>Support overview</h1>
+  <form method="get" class="inline"><label>Period
+    <select name="days" onchange="this.form.submit()">
+      {% for d in (7, 30, 90) %}<option value="{{ d }}" {{ 'selected' if d == days }}>Last {{ d }} days</option>{% endfor %}
+    </select></label></form>
+</div>
+<section class="kpis">
+  <div class="kpi"><span>Requests</span><strong>{{ m.total }}</strong><small>{{ m.open }} still open</small></div>
+  <div class="kpi"><span>First response (median)</span><strong>{{ m.first_response_p50_min | mins }}</strong><small>p90 {{ m.first_response_p90_min | mins }}</small></div>
+  <div class="kpi"><span>Resolution (median)</span><strong>{{ m.resolution_p50_hours | hours }}</strong><small>{{ m.resolved }} resolved</small></div>
+  <div class="kpi"><span>Response SLA met</span><strong>{{ '%.0f%%' % m.sla_met_pct if m.sla_met_pct is not none else 'n/a' }}</strong><small>{{ m.unanswered }} unanswered</small></div>
+  <div class="kpi"><span>Incidents</span><strong>{{ m.incident_count }}</strong><small>mean time to resolve {{ m.incident_mttr_hours | hours }}</small></div>
+</section>
+<section class="card">
+  <h2>Service health</h2>
+  <table>
+    <thead><tr><th>Service</th><th>Status</th><th>Open requests</th><th>Active incidents</th><th>Waiting past SLA</th></tr></thead>
+    <tbody>
+    {% for s, h in m.health.items() %}
+      <tr><td><a href="{{ url_for('requests_list', service=s) }}">{{ s }}</a></td>
+          <td><span class="pill {{ h.status }}">{{ h.status }}</span></td>
+          <td>{{ h.open_requests }}</td><td>{{ h.active_incidents }}</td><td>{{ h.waiting_over_sla }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="note">Red: an unresolved sev1 or sev2 incident. Amber: an unresolved sev3 incident, or 5 or more unanswered requests older than 4 hours.</p>
+</section>
+<section class="grid2">
+  <div class="card"><h2>Requests per day</h2>{{ charts.daily }}</div>
+  <div class="card"><h2>Requests by service</h2>{{ charts.service }}</div>
+  <div class="card"><h2>Requests by category</h2>{{ charts.category }}</div>
+  <div class="card"><h2>Recent incidents</h2>
+    {% if recent %}<ul class="plain">{% for i in recent %}
+      <li><span class="pill {{ 'red' if i.severity != 'sev3' else 'amber' }}">{{ i.severity }}</span> {{ i.title }}
+          <small>{{ i.started_at }} {{ '(ongoing)' if not i.resolved_at }}</small></li>{% endfor %}</ul>
+    {% else %}<p class="empty">No incidents recorded.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

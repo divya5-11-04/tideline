@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Request {{ r.id }} - Tideline{% endblock %}
+{% block body %}
+<p><a href="{{ url_for('requests_list') }}">&larr; All requests</a></p>
+<h1>Request #{{ r.id }}</h1>
+<section class="card">
+  <p class="quote">{{ r.text }}</p>
+  <dl>
+    <dt>From</dt><dd>{{ r.author }} via {{ r.source }}</dd>
+    <dt>Created</dt><dd>{{ r.created_at }}</dd>
+    <dt>First response</dt><dd>{{ r.first_response_at or 'not yet' }}</dd>
+    <dt>Resolved</dt><dd>{{ r.resolved_at or 'not yet' }}</dd>
+    <dt>Triage</dt><dd>{{ r.service }} / {{ r.category.replace('_', ' ') }} / {{ r.severity }} (confidence {{ '%.0f%%' % (r.confidence * 100) }})</dd>
+  </dl>
+  <form method="post" action="{{ url_for('request_status_form', rid=r.id) }}" class="inline">
+    <label>Status <select name="status">{% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s == r.status }}>{{ s.replace('_', ' ') }}</option>{% endfor %}</select></label>
+    <button>Update</button>
+  </form>
+</section>
+<section class="card"><h2>Suggested runbooks</h2>
+  {% if runbooks %}<ul class="plain">{% for b in runbooks %}<li>{{ b.title }} <small>{{ b.id }}</small></li>{% endfor %}</ul>
+  {% else %}<p class="empty">No runbook matched this request.</p>{% endif %}
+</section>
+{% endblock %}

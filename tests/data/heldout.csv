@@ -1,0 +1,25 @@
+text,service,category,severity
+"Our nightly Spark batch keeps getting killed, container exceeded memory limits after the join",spark,capacity,sev3
+"can't get my airflow dag to run on schedule since we changed the cron, nothing triggers",airflow,failure,sev3
+"Trino is returning 403 on the new schema, who grants access?",trino,access,sev3
+"urgent: flink job in production stopped consuming, lag is exploding",flink,performance,sev2
+"How do I reprocess last week of data in Druid after fixing the spec?",druid,how_to,sev3
+"Jupyter keeps disconnecting and my work is lost every 30 min",notebooks,failure,sev3
+"The LLM agent responded with a runbook link that gives a 404",agents,data_quality,sev3
+"spark job produces different row counts on each run for same input",spark,data_quality,sev3
+"Everything is down - all Airflow DAGs failed this morning, outage!",airflow,failure,sev1
+"need a bigger queue quota for our Spark team before end of month deadline",spark,capacity,sev2
+"queries on the hive catalog are very slow today in Trino, even select 1 hangs",trino,performance,sev3
+"my sso session to the notebook hub expires every hour and I get permission errors",notebooks,access,sev3
+"what's the difference between savepoints and checkpoints in Flink?",flink,how_to,sev3
+"druid dashboards show yesterday's numbers only, the freshness is off",druid,data_quality,sev3
+"Agent platform: tool call returns timeout after 60s, can we raise the limit?",agents,performance,sev3
+"the dag fails on the second task with a missing xcom",airflow,failure,sev3
+"Flink state is growing and the disk on the task managers is almost full",flink,capacity,sev3
+"I get unauthorized when my service account calls the model gateway",agents,access,sev3
+"my notebook kernel restarts when I load the big csv; seems to run out of memory",notebooks,capacity,sev3
+"production Trino outage: every query fails with no nodes available",trino,failure,sev1
+"how can I tell if skew is the cause of one slow task in a stage?",spark,how_to,sev3
+"duplicates in the druid table after we re-ran ingestion",druid,data_quality,sev3
+"blocked: cannot log in to the airflow UI, access denied for our new hires",airflow,access,sev2
+"context window exceeded error when summarizing long incident threads with the agent",agents,capacity,sev3

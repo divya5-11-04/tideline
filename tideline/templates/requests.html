@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Requests</h1>
+<form method="get" class="filters">
+  <input type="search" name="q" placeholder="Search text" value="{{ args.get('q', '') }}">
+  <select name="service"><option value="">All services</option>{% for s in services %}<option {{ 'selected' if args.get('service') == s }}>{{ s }}</option>{% endfor %}</select>
+  <select name="status"><option value="">Any status</option>{% for s in statuses %}<option {{ 'selected' if args.get('status') == s }}>{{ s }}</option>{% endfor %}</select>
+  <select name="severity"><option value="">Any severity</option>{% for s in severities %}<option {{ 'selected' if args.get('severity') == s }}>{{ s }}</option>{% endfor %}</select>
+  <button>Filter</button>
+</form>
+{% if rows %}
+<table>
+  <thead><tr><th>#</th><th>Created</th><th>Request</th><th>Service</th><th>Category</th><th>Sev</th><th>Status</th></tr></thead>
+  <tbody>{% for r in rows %}
+    <tr><td><a href="{{ url_for('request_detail', rid=r.id) }}">{{ r.id }}</a></td><td>{{ r.created_at }}</td>
+        <td>{{ r.text[:90] }}{{ '...' if r.text|length > 90 }}</td><td>{{ r.service }}</td>
+        <td>{{ r.category.replace('_', ' ') }}</td><td>{{ r.severity }}</td><td>{{ r.status.replace('_', ' ') }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+<div class="row between"><span>{{ total }} requests, page {{ page }} of {{ pages }}</span>
+  <span>{% if page > 1 %}<a href="{{ url_for('requests_list', page=page-1, **qs) }}">Previous</a>{% endif %}
+  {% if page < pages %}<a href="{{ url_for('requests_list', page=page+1, **qs) }}">Next</a>{% endif %}</span></div>
+{% else %}<p class="empty">No requests match these filters.</p>{% endif %}
+{% endblock %}
