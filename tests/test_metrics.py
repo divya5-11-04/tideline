@@ -61,3 +61,15 @@ class MetricsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HardHeldoutTests(unittest.TestCase):
+    def test_hard_set_loads_and_errors_are_reported(self):
+        from pathlib import Path
+        from tideline.evaluate import errors, load_heldout
+        from tideline.search import RunbookIndex, load_runbooks
+        root = Path(__file__).resolve().parents[1]
+        rows = load_heldout(root / "tests/data/heldout_hard.csv")
+        self.assertEqual(len(rows), 24)
+        errs = errors(rows, RunbookIndex(load_runbooks(root / "runbooks")))
+        self.assertTrue(all(field in ("service", "category", "severity") for _, field, _, _ in errs))

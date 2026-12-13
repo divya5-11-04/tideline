@@ -50,7 +50,7 @@ python -m unittest discover -s tests -t . -v     # 42 tests
 python -m tideline evaluate                      # triage accuracy table
 ```
 
-Results and their limits are in [docs/evaluation.md](docs/evaluation.md). In short: on 24 hand-written messages, service accuracy is 100% and category accuracy 95.8%; on synthetic data the numbers are similar but not independent evidence, because the generator and the rules share an author.
+Results and their limits are in [docs/evaluation.md](docs/evaluation.md). In short: on 24 hand-written messages, service accuracy is 100% and category accuracy 95.8%, but on 24 harder messages that rarely name the service it drops to 75% and 50%; on synthetic data the numbers are similar but not independent evidence, because the generator and the rules share an author.
 
 ## Docker
 

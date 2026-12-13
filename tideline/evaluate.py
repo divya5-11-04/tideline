@@ -41,9 +41,22 @@ def score(rows, index, **kw):
             "eligible": eligible}
 
 
+def errors(rows, index, **kw):
+    """Misclassified rows for one method: (text, field, expected, got)."""
+    out = []
+    for text, s, c, v in rows:
+        r = triage(text, index, **kw)
+        for field, want, got in (("service", s, r.service), ("category", c, r.category), ("severity", v, r.severity)):
+            if want != got:
+                out.append((text, field, want, got))
+    return out
+
+
 def run_all(index, heldout_path):
+    hard = Path(heldout_path).with_name("heldout_hard.csv")
     sets = {
         "hand-written held-out": load_heldout(heldout_path),
+        **({"hand-written, service rarely named": load_heldout(hard)} if hard.exists() else {}),
         "synthetic, service named": synthetic_set(direct=True),
         "synthetic, service not named": synthetic_set(direct=False, seed=2025),
     }

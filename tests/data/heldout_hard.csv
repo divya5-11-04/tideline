@@ -1,0 +1,25 @@
+text,service,category,severity
+"my executors keep dying with exit code 137 halfway through the shuffle",spark,capacity,sev3
+"the dashboard numbers for yesterday are still showing the day before, the rollup didn't land",druid,data_quality,sev3
+"jupyter just disconnects every time I load the parquet into pandas",notebooks,capacity,sev3
+"select count(*) on the events table has been running for 40 minutes, it used to take seconds",trino,performance,sev3
+"stream job restarts every few minutes, says checkpoint expired before completing",flink,failure,sev3
+"the 6am pipeline never kicked off today and downstream reports are empty for the whole org",airflow,failure,sev1
+"how do I set retries on just one task without changing the whole dag",airflow,how_to,sev3
+"our assistant bot keeps getting 429s from the model api after lunch",agents,capacity,sev3
+"the agent calls the lookup tool with a made up argument and then crashes",agents,failure,sev3
+"need read access to the finance catalog for the quarterly audit",trino,access,sev3
+"one stage has 199 tasks done in a minute and the last one runs for an hour",spark,performance,sev3
+"kafka lag on the clickstream consumer is in the millions and climbing, prod is affected",flink,performance,sev2
+"realtime segments aren't being handed off and the supervisor shows UNHEALTHY",druid,failure,sev3
+"is there a way to pin package versions in my kernel so they don't change",notebooks,how_to,sev3
+"query exceeded per-node user memory limit on a simple join",trino,capacity,sev3
+"duplicate rows showing up in the output table after the backfill",spark,data_quality,sev3
+"everything is down, no queries return anything on the cluster",trino,failure,sev1
+"the sensor task waits forever and the run eventually times out",airflow,failure,sev3
+"what's the recommended parallelism for a job reading 32 partitions",flink,how_to,sev3
+"lost permissions to my team's workspace after the reorg, 403 everywhere",notebooks,access,sev3
+"model context gets too long and the agent forgets the earlier steps",agents,performance,sev3
+"ingestion task fails with 'segment allocation' error since this morning",druid,failure,sev3
+"the job writes empty files when the source has no new data, can we skip that",spark,how_to,sev3
+"the hourly freshness check is red for three tables and execs use them in an hour",airflow,data_quality,sev2

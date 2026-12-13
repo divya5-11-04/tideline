@@ -33,9 +33,15 @@ def main(argv=None):
         seed_database(conn, lambda t: triage(t, index), count=args.count, days=args.days, end=now_utc(), seed=args.seed)
         print(f"seeded {args.count} requests into {cfg.db_path}")
     elif args.cmd == "evaluate":
-        from .evaluate import run_all, to_markdown
-        table = to_markdown(run_all(RunbookIndex(load_runbooks(cfg.runbook_dir)), ROOT / "tests/data/heldout.csv"))
+        from .evaluate import errors, load_heldout, run_all, to_markdown
+        index = RunbookIndex(load_runbooks(cfg.runbook_dir))
+        table = to_markdown(run_all(index, ROOT / "tests/data/heldout.csv"))
         print(table)
+        hard = ROOT / "tests/data/heldout_hard.csv"
+        if hard.exists():
+            print("\nErrors on the hard held-out set (lexicon + retrieval):")
+            for text, field, want, got in errors(load_heldout(hard), index):
+                print(f"  {field}: expected {want}, got {got} | {text}")
         if args.out:
             with open(args.out, "w", encoding="utf-8") as f:
                 f.write(table + "\n")
