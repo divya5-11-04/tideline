@@ -59,6 +59,10 @@ docker build -t tideline .
 docker run -p 8000:8000 -v tideline-data:/data --env-file .env tideline
 ```
 
+## Architecture
+
+Component diagram and request flow: [docs/architecture.md](docs/architecture.md).
+
 ## Project layout
 
 ```
