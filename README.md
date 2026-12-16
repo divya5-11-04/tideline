@@ -2,6 +2,10 @@
 
 Support triage, runbook suggestions and a health dashboard for an internal data platform team. It reads support requests from Slack (or an HTTP API), tags each one with a service, category and severity, suggests runbooks, and shows how the support experience is going: response times, backlog, incidents and per-service health.
 
+![Demo: dashboard, a new request triaged with runbook suggestions, request list (synthetic data)](docs/media/demo.gif)
+
+*Recorded from the app running locally with `python -m tideline seed` data.*
+
 ## The problem
 
 Platform teams answer the same questions in chat all day: "my Spark job was killed", "why is this Trino query slow", "I get 403 on this schema". Requests arrive without a service name, wait for a human to notice them, and nobody can easily answer "are we responding fast enough, and where is it getting worse?" Tideline keeps one record per request, points people to the right runbook right away, and turns the timestamps into metrics.
